@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Swordsman sprite</title>
-<meta name="claude:search" content="Pixel-art pose sheet for a game character drawn on canvas from code: a red-haired swordsman with a red headband, steel shoulder armour and a blue tunic. Shows him standing, from behind, in a battle stance, victorious, charging, slashing, leaping, blocking, kneeling, resting and knocked down, on a flat lavender-blue background.">
+<meta name="claude:search" content="Pixel-art pose sheet for a game character drawn on canvas from code: a red-haired swordsman with a red headband, steel shoulder armour and a blue tunic. Shows him standing, from behind, in a battle stance, victorious, charging, slashing, leaping, bracing behind his sword, kneeling, resting and knocked down, on a flat lavender-blue background.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@600&display=swap">
 <style>
@@ -31,16 +31,16 @@
   // name, caption, shadow [left, right] columns relative to the ground point
   const SHEET = [
     ['idle', 'Standing', [-9, 11]],
-    ['back', 'From behind', [-10, 11]],
-    ['ready', 'Battle stance', [-15, 16]],
-    ['victory', 'Victory', [-13, 14]],
-    ['run', 'Charge', [-14, 15]],
-    ['slash', 'Slash', [-22, 21]],
-    ['leap', 'Leaping strike', [-11, 11]],
-    ['block', 'Overhead block', [-22, 18]],
-    ['kneel', 'Kneel', [-17, 22]],
-    ['rest', 'Resting', [-18, 19]],
-    ['down', 'Knocked down', [-25, 27]],
+    ['back', 'From behind', [-9, 11]],
+    ['ready', 'Battle stance', [-15, 17]],
+    ['victory', 'Victory', [-14, 14]],
+    ['run', 'Charge', [-17, 14]],
+    ['slash', 'Slash', [-25, 19]],
+    ['leap', 'Leaping strike', [-12, 12]],
+    ['guard', 'Braced guard', [-21, 23]],
+    ['kneel', 'Kneel', [-17, 28]],
+    ['rest', 'Resting', [-15, 24]],
+    ['down', 'Knocked down', [-29, 28]],
   ];
 
   // The original standing sprite lives in hero.js; give it a ground point too.
