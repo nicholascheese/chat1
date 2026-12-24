@@ -3,67 +3,72 @@
 <head>
 <meta charset="utf-8">
 <title>Swordsman sprite</title>
-<meta name="claude:search" content="Pixel-art pose sheet for a game character drawn on canvas from code: a red-haired swordsman with a red headband, steel shoulder armour and a blue tunic. Shows him standing, in a battle stance, charging, slashing, leaping and kneeling, on a flat lavender-blue background.">
+<meta name="claude:search" content="Pixel-art pose sheet for a game character drawn on canvas from code: a red-haired swordsman with a red headband, steel shoulder armour and a blue tunic. Shows him standing, from behind, in a battle stance, victorious, charging, slashing, leaping, blocking, kneeling, resting and knocked down, on a flat lavender-blue background.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@600&display=swap">
 <style>
   * { box-sizing: border-box; }
   body {
     margin: 0; min-height: 100vh; padding: 32px 16px;
-    display: flex; flex-direction: column; justify-content: center; gap: 40px;
+    display: grid; align-content: center;
     background: #a3b4e6; color: #1a1d3a;
     font: 600 16px/1.3 Figtree, system-ui, sans-serif;
   }
-  .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 32px 40px; }
+  #sheet { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 32px 40px; }
   figure { margin: 0; text-align: center; }
   canvas { display: block; }
   figcaption { margin-top: 10px; }
-  @media (max-width: 600px) { .row { gap: 32px 8px; } }
+  @media (max-width: 600px) { #sheet { gap: 32px 8px; } }
 </style>
 </head>
 <body>
-<div class="row" id="top"></div>
-<div class="row" id="bottom"></div>
+<main id="sheet"></main>
 <script src="hero.js"></script>
 <script src="poses.js"></script>
 <script>
   const SHADOW = '#8393cd';
 
-  // shadow: [left, right] columns relative to the ground point
+  // name, caption, shadow [left, right] columns relative to the ground point
   const SHEET = [
-    { row: 'top', name: 'idle', label: 'Standing', shadow: [-9, 11] },
-    { row: 'top', name: 'ready', label: 'Battle stance', shadow: [-15, 16] },
-    { row: 'top', name: 'run', label: 'Charge', shadow: [-14, 15] },
-    { row: 'bottom', name: 'slash', label: 'Slash', shadow: [-22, 21] },
-    { row: 'bottom', name: 'leap', label: 'Leaping strike', shadow: [-11, 11] },
-    { row: 'bottom', name: 'kneel', label: 'Kneel', shadow: [-17, 22] },
+    ['idle', 'Standing', [-9, 11]],
+    ['back', 'From behind', [-10, 11]],
+    ['ready', 'Battle stance', [-15, 16]],
+    ['victory', 'Victory', [-13, 14]],
+    ['run', 'Charge', [-14, 15]],
+    ['slash', 'Slash', [-22, 21]],
+    ['leap', 'Leaping strike', [-11, 11]],
+    ['block', 'Overhead block', [-22, 18]],
+    ['kneel', 'Kneel', [-17, 22]],
+    ['rest', 'Resting', [-18, 19]],
+    ['down', 'Knocked down', [-25, 27]],
   ];
 
   // The original standing sprite lives in hero.js; give it a ground point too.
   const IDLE = { width: Hero.width, height: Hero.height, anchorX: 15, anchorY: Hero.height };
 
-  for (const item of SHEET) {
+  const items = SHEET.map(([name, label, shadow]) => {
     const figure = document.createElement('figure');
-    item.canvas = document.createElement('canvas');
-    item.canvas.setAttribute('role', 'img');
-    item.canvas.setAttribute('aria-label', 'Swordsman: ' + item.label);
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', 'Swordsman: ' + label);
     const caption = document.createElement('figcaption');
-    caption.textContent = item.label;
-    figure.append(item.canvas, caption);
-    document.getElementById(item.row).append(figure);
-  }
+    caption.textContent = label;
+    figure.append(canvas, caption);
+    document.getElementById('sheet').append(figure);
+    return { name, canvas, shadow };
+  });
 
   function render() {
     const dpr = window.devicePixelRatio || 1;
     const width = document.documentElement.clientWidth - 32;
     // Art pixels that have to fit side by side: one wide pose on a phone, a full row otherwise.
-    const fit = width < 568 ? width / 75 : (width - 80) / 162;
+    const fit = width < 568 ? width / 75 : (width - 120) / 170;
     const scale = Math.max(1, Math.floor(Math.min(fit, 7) * dpr));
 
-    for (const { name, canvas, shadow: [left, right] } of SHEET) {
+    for (const { name, canvas, shadow: [left, right] } of items) {
       const size = name === 'idle' ? IDLE : HeroPoses.get(name);
       canvas.width = size.width * scale;
-      canvas.height = (size.anchorY + 2) * scale;
+      canvas.height = Math.max(size.height, size.anchorY + 2) * scale;
       canvas.style.width = canvas.width / dpr + 'px';
       canvas.style.height = canvas.height / dpr + 'px';
 
