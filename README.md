@@ -65,3 +65,8 @@ Or build a ready-to-play place file (scripts plus a baseplate, spawn point and F
 
 The chosen weapon is stored on the player as the attribute `PrimaryWeapon`. The combat system
 (viewmodel, shooting, recoil, reloading) will read that attribute and `GunConfig`.
+
+## Character sprites
+
+`sprite-pipeline/` is separate from the Roblox game: it builds a rigged 3D character from a text spec and renders it to
+pixel-art sprite sheets. See [its README](sprite-pipeline/README.md).

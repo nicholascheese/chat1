@@ -1,0 +1,131 @@
+{
+  "name": "hero",
+  "description": {
+    "summary": "Young chibi swordsman, about 2.7 heads tall, calm and confident. Faces the viewer three-quarter.",
+    "head": "Large rounded head, small chin, visible ears, heavy dark upper lashes, white eyes with big dark-brown irises, tiny mouth.",
+    "hair": "Thick auburn hair in chunky tapered clumps, swept towards his left, with a cowlick standing up at the crown, bangs that fall over the headband, and sideburns in front of the ears.",
+    "headband": "Crimson cloth band across the forehead, knotted behind his right ear with two short tails.",
+    "neck": "Chunky tan-orange scarf wrapped twice, hiding the neck.",
+    "torso": "Sleeveless blue tunic, brown leather baldric crossing a second strap with silver studs and a pale clasp plate, wide brown belt with a square silver buckle.",
+    "skirt": "Tunic skirt to mid-thigh, split at the front in an inverted V, gold trim on the split and the hem.",
+    "arms": "Domed steel pauldrons with a rim, bare upper arms, brown leather bracers with a lighter cuff, bare hands.",
+    "legs": "Baggy cream trousers gathered into cuffed brown leather boots.",
+    "weapon": "Greatsword nearly as long as he is tall, worn unsheathed across the back: hilt above his right shoulder, blade tip beside his left hip. Pale pommel, brown wrapped grip, bone-coloured crossguard."
+  },
+  "units": "1 unit = 1 sprite pixel. Character faces -Y, up is +Z, his left is +X.",
+  "meters_per_unit": 0.036,
+
+  "head": {
+    "profile_z_rx_ry_cy_n": [
+      [28.9, 1.6, 1.4, -2.9, 2.0], [29.5, 3.2, 3.0, -2.0, 2.0], [31.0, 4.9, 4.9, -0.9, 2.1], [33.0, 5.9, 5.9, -0.2, 2.2],
+      [36.0, 6.4, 6.5, 0.0, 2.2], [39.0, 6.4, 6.6, 0.2, 2.1], [42.0, 5.2, 5.4, 0.3, 2.0], [44.0, 2.8, 2.9, 0.3, 2.0], [44.6, 0.6, 0.6, 0.3, 2.0]
+    ],
+    "eye": {"x": 3.2, "z": 34.0, "w": 2.5, "h": 2.4, "iris_w": 1.25, "iris_shift": 0.6, "lash_h": 0.8},
+    "brow": {"x": 3.3, "z": 36.5, "w": 2.6, "h": 0.5},
+    "mouth": {"z": 30.75, "w": 1.5, "h": 0.4},
+    "ear": {"z": 33.8, "y": 0.4, "size": [1.1, 1.5, 2.1]}
+  },
+  "headband": {
+    "z": [36.2, 39.6], "offset": 0.55, "knot_azimuth": -128,
+    "tails": [
+      {"tip": [-10.6, 7.6, 34.2], "w": 2.4}, {"tip": [-9.0, 9.0, 32.6], "w": 2.2}
+    ]
+  },
+  "hair": {
+    "cap": {"center": [0, 0.7, 38.4], "radii": [7.3, 7.4, 6.9], "front_cut_z": 39.3},
+    "clump_help": "az: degrees round the head, 0 = front, + = his left. el: degrees up. tip: xyz. w/t: width/thickness. lift: how far the curve bows outward.",
+    "clumps": [
+      {"az": -30, "el": 62, "tip": [-4.9, -7.3, 38.6], "w": 4.4, "t": 2.2, "lift": 2.6},
+      {"az": -8,  "el": 60, "tip": [-1.9, -8.3, 36.9], "w": 3.0, "t": 2.2, "lift": 3.0},
+      {"az": 14,  "el": 60, "tip": [1.3, -8.4, 38.9], "w": 3.6, "t": 2.0, "lift": 3.0},
+      {"az": 34,  "el": 60, "tip": [3.9, -7.9, 36.9], "w": 3.0, "t": 2.2, "lift": 3.0},
+      {"az": 60,  "el": 55, "tip": [7.6, -5.4, 37.6], "w": 3.8, "t": 2.4, "lift": 2.8},
+      {"az": -62, "el": 40, "tip": [-7.2, -2.0, 32.0], "w": 2.6, "t": 1.7, "lift": 1.6},
+      {"az": 66,  "el": 38, "tip": [7.4, -1.9, 32.4], "w": 2.6, "t": 1.7, "lift": 1.6},
+      {"az": 80,  "el": 50, "tip": [13.2, -2.6, 39.0], "w": 4.8, "t": 2.6, "lift": 1.8},
+      {"az": 100, "el": 36, "tip": [11.2, 1.4, 34.8], "w": 4.8, "t": 2.6, "lift": 1.6},
+      {"az": 88,  "el": 66, "tip": [13.6, -0.4, 41.6], "w": 5.0, "t": 2.8, "lift": 1.8},
+      {"az": 130, "el": 30, "tip": [8.6, 7.4, 32.6], "w": 5.0, "t": 2.6, "lift": 1.6},
+      {"az": 135, "el": 56, "tip": [9.2, 8.6, 38.6], "w": 5.2, "t": 2.8, "lift": 1.8},
+      {"az": 160, "el": 24, "tip": [3.8, 8.6, 30.2], "w": 4.8, "t": 2.4, "lift": 1.4},
+      {"az": 178, "el": 40, "tip": [1.0, 11.0, 34.4], "w": 5.4, "t": 2.8, "lift": 1.8},
+      {"az": -165,"el": 22, "tip": [-1.6, 8.6, 29.8], "w": 4.8, "t": 2.4, "lift": 1.4},
+      {"az": -150,"el": 46, "tip": [-4.4, 10.2, 36.0], "w": 5.0, "t": 2.8, "lift": 1.8},
+      {"az": -138,"el": 20, "tip": [-6.2, 6.6, 30.8], "w": 4.4, "t": 2.2, "lift": 1.4},
+      {"az": -95, "el": 42, "tip": [-8.9, 1.6, 36.6], "w": 5.0, "t": 2.6, "lift": 1.8},
+      {"az": -112,"el": 52, "tip": [-8.8, 5.4, 38.2], "w": 5.0, "t": 2.6, "lift": 1.8},
+      {"az": -70, "el": 58, "tip": [-8.3, -3.2, 38.6], "w": 4.6, "t": 2.4, "lift": 2.2},
+      {"az": 120, "el": 74, "tip": [10.0, 2.4, 43.6], "w": 5.0, "t": 2.8, "lift": 1.6},
+      {"az": 20,  "el": 76, "tip": [8.6, -4.6, 42.4], "w": 5.0, "t": 2.8, "lift": 2.0},
+      {"az": -60, "el": 74, "tip": [-4.8, 1.0, 47.8], "w": 3.6, "t": 2.2, "lift": 0.9},
+      {"az": -110,"el": 70, "tip": [-7.8, 3.6, 43.6], "w": 4.2, "t": 2.4, "lift": 1.4}
+    ]
+  },
+  "torso": {
+    "profile_z_rx_ry_cy_n": [
+      [15.2, 4.3, 3.2, 0.2, 2.3], [17.0, 4.3, 3.1, 0.2, 2.3], [19.5, 4.9, 3.4, 0.1, 2.4], [22.5, 5.7, 3.8, 0.1, 2.5],
+      [24.8, 5.6, 3.6, 0.2, 2.4], [26.4, 3.6, 2.8, 0.2, 2.2], [27.2, 2.0, 1.9, 0.2, 2.0]
+    ]
+  },
+  "skirt": {"z": [17.0, 11.0], "flare": [4.8, 3.8, 6.9, 5.9], "gap_deg": [12, 38], "thickness": 0.5, "trim": 1.15},
+  "scarf": {"rings": [
+    {"z": 26.3, "rx": 3.5, "ry": 3.2, "r": 1.4, "tilt": -0.9},
+    {"z": 27.9, "rx": 3.3, "ry": 3.0, "r": 1.3, "tilt": -0.7}
+  ]},
+  "belt": {"z": [15.7, 17.9], "offset": 0.55, "buckle": [2.6, 2.6]},
+  "straps": {"width": 1.25, "offset": 0.4, "z_low": 18.0, "z_high": 25.2, "clasp": [2.3, 3.0], "clasp_at": [1.1, 19.9]},
+  "arms": {
+    "shoulder": [5.6, 0.3, 24.6], "elbow": [7.2, 0.9, 19.0], "wrist": [7.7, 0.1, 14.3], "hand_len": 3.6,
+    "r": [1.9, 1.75, 1.35], "bracer_r": [2.0, 1.75],
+    "pauldron": {"center": [6.3, 0.3, 24.9], "radii": [3.1, 3.4, 3.5]}
+  },
+  "legs": {
+    "hip": [2.5, 0.2, 15.0], "knee": [3.0, -0.2, 8.6], "ankle": [3.2, 0.5, 2.5], "toe": [3.7, -4.6, 1.0],
+    "trouser_r": [2.7, 2.85, 3.35, 2.4], "boot_r": [2.2, 2.0], "cuff_r": 2.65
+  },
+  "sword": {
+    "center": [1.0, 5.6, 20.6], "angle_deg": 45, "length": 46.5, "blade_w": 3.8, "blade_t": 1.0,
+    "grip_len": 6.4, "guard_len": 9.4, "pommel_r": 0.9
+  },
+
+  "materials": {
+    "hair":    {"ramp": ["#4d2228", "#77312d", "#a04834", "#ca794d", "#d78958"], "cuts": [0.27, 0.5, 0.88, 0.96], "line": "#2b1a24", "crease": 0.7},
+    "band":    {"ramp": ["#541727", "#891f31", "#bc2a37", "#cf2f3b"], "cuts": [0.12, 0.24, 0.45], "priority": 1.3, "line": "#2b1118"},
+    "skin":    {"ramp": ["#803d31", "#c06a4d", "#d89066", "#e3b885"], "cuts": [0.1, 0.24, 0.42], "line": "#1a1218"},
+    "eye_white": {"ramp": ["#988680", "#eaf2ee"], "cuts": [0.04], "priority": 1.7},
+    "iris":    {"ramp": ["#2d1b20", "#533836"], "cuts": [0.95], "priority": 1.7},
+    "lash":    {"ramp": ["#17151f"], "cuts": [], "priority": 1.5},
+    "brow":    {"ramp": ["#4d2228", "#77312d"], "cuts": [0.5]},
+    "mouth":   {"ramp": ["#b06a48"], "cuts": [], "priority": 1.6},
+    "scarf":   {"ramp": ["#6e322a", "#995136", "#c98552", "#d49358"], "cuts": [0.25, 0.5, 0.85]},
+    "tunic":   {"ramp": ["#233455", "#305281", "#386290", "#437ba9"], "cuts": [0.2, 0.45, 0.68]},
+    "gold":    {"ramp": ["#a4643a", "#bc7d40", "#dbae6a", "#dfc99a"], "cuts": [0.18, 0.38, 0.8], "priority": 1.35},
+    "leather": {"ramp": ["#332224", "#552d29", "#7e4933", "#ba7a4b"], "cuts": [0.26, 0.55, 0.92]},
+    "cuff":    {"ramp": ["#5f342b", "#955a3b", "#ba7a4b"], "cuts": [0.25, 0.55]},
+    "boot":    {"ramp": ["#492629", "#723d2e", "#824430", "#c37249"], "cuts": [0.2, 0.42, 0.78]},
+    "boot_cuff": {"ramp": ["#552d29", "#824430", "#bf794e"], "cuts": [0.2, 0.42]},
+    "buckle":  {"ramp": ["#706065", "#a4aaa4", "#c2c1bc"], "cuts": [0.25, 0.6], "priority": 1.5},
+    "cloth":   {"ramp": ["#7a616b", "#a48b87", "#d1c8b7", "#dcd5c6"], "cuts": [0.2, 0.4, 0.9]},
+    "steel":   {"ramp": ["#474a56", "#6e747d", "#9da6a7", "#e0e0df"], "cuts": [0.35, 0.62, 1.02], "specular": 0.5},
+    "clasp":   {"ramp": ["#8d8f8c", "#c2c1bc", "#e0d3c7"], "cuts": [0.25, 0.5], "priority": 1.6},
+    "blade":   {"ramp": ["#606270", "#9ba6ad", "#e3e5df"], "cuts": [0.16, 0.7], "specular": 0.3},
+    "guard":   {"ramp": ["#57585b", "#928979", "#cabea6"], "cuts": [0.2, 0.42], "priority": 1.4},
+    "grip":    {"ramp": ["#3f2127", "#7d4032", "#924c36"], "cuts": [0.25, 0.6], "priority": 1.3},
+    "fx":      {"ramp": ["#8fc4e8"], "cuts": []},
+    "fx_core": {"ramp": ["#eef8fd"], "cuts": []}
+  },
+  "style": {
+    "outline": "#0f121b", "coverage": 0.42, "ink_depth": {"default": 1.8, "skin": 1.0, "scarf": 0.6, "steel": 0.6, "leather": 0.5, "boot_cuff": 0.3, "gold": 0.4, "tunic": 0.8, "cloth": 0.4, "boot": 0.4, "cuff": 0.5, "hair": 1.2}, "supersample": 8,
+    "light_dir": [0.25, -0.62, 0.95], "ambient": 0.4, "fill_shadow": 0.6
+  },
+  "camera": {"pitch_deg": 15},
+  "reference_view": {"yaw_deg": 24, "animation": "idle", "frame": 0},
+
+  "directions": {"S": 0, "SE": 45, "E": 90, "NE": 135, "N": 180, "NW": 225, "W": 270, "SW": 315},
+  "animations": {
+    "idle":   {"frames": 6, "fps": 6,  "loop": true,  "cell": 64,  "pivot": [32, 56]},
+    "walk":   {"frames": 8, "fps": 10, "loop": true,  "cell": 64,  "pivot": [32, 56]},
+    "run":    {"frames": 8, "fps": 14, "loop": true,  "cell": 64,  "pivot": [32, 56]},
+    "attack": {"frames": 9, "fps": 14, "loop": false, "cell": 128, "pivot": [64, 84]}
+  }
+}

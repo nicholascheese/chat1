@@ -1,0 +1,64 @@
+{
+  "name": "hero",
+  "directions": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "layout": "row = direction, column = frame",
+  "animations": {
+    "idle": {
+      "image": "idle.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frames": 6,
+      "fps": 6,
+      "loop": true,
+      "pivot_px": [
+        32,
+        56
+      ]
+    },
+    "walk": {
+      "image": "walk.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "pivot_px": [
+        32,
+        56
+      ]
+    },
+    "run": {
+      "image": "run.png",
+      "frame_width": 64,
+      "frame_height": 64,
+      "frames": 8,
+      "fps": 14,
+      "loop": true,
+      "pivot_px": [
+        32,
+        56
+      ]
+    },
+    "attack": {
+      "image": "attack.png",
+      "frame_width": 128,
+      "frame_height": 128,
+      "frames": 9,
+      "fps": 14,
+      "loop": false,
+      "pivot_px": [
+        64,
+        84
+      ]
+    }
+  }
+}
